@@ -214,7 +214,7 @@ ADD --chmod=0444 --checksum=sha256:4ddc509f4a86499a5455e73eeed2101a56d3e3261ae22
 ADD --chmod=0444 --checksum=sha256:4430fdc71f2cf3b5e297113b9a692da2d6cff96cf84da00f0ecef5e5a6e74d0c https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz /core-util-is-1.0.3.tgz
 ADD --chmod=0444 --checksum=sha256:32242124397140800e1238a252b4cd74669d58c81b655d9d3721789b56c1c1ff https://registry.npmjs.org/cors/-/cors-2.8.6.tgz /cors-2.8.6.tgz
 ADD --chmod=0444 --checksum=sha256:d6d93c286125fed567b986a576ff1daa74e72d56bb63fe28248ca17cfcb00cee https://registry.npmjs.org/croner/-/croner-10.0.1.tgz /croner-10.0.1.tgz
-ADD --chmod=0444 --checksum=sha256:188c320cdc413adfec03098fda72af7a9b02152ba13d3a8f87f172d93ced38ea https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz /cross-spawn-7.0.6.tgz
+ADD --chmod=0444 --checksum=sha256:45f2ecc5c1000c8043132b2b69fede0148a67d90ff07ce3eac8da7c74c2d3aa2 https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz /cross-spawn-7.1.0.tgz
 ADD --chmod=0444 --checksum=sha256:7c35ad92211a399ed536174c12ede417bc8b96100895cad78be9010e9c84419f https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz /css-select-7.0.0.tgz
 ADD --chmod=0444 --checksum=sha256:1eccce8f4d523832253a082815495f823b8621d0aab6a2eea5853d0d37eb4417 https://registry.npmjs.org/css-what/-/css-what-8.0.0.tgz /css-what-8.0.0.tgz
 ADD --chmod=0444 --checksum=sha256:3c5d870a99e6d22f185a606adb757937975a6cecbbc7eeacd7340382438be599 https://registry.npmjs.org/cssom/-/cssom-0.5.0.tgz /cssom-0.5.0.tgz
@@ -568,8 +568,7 @@ ADD --chmod=0444 --checksum=sha256:38ae8b4e3926453bd8b23f5a0b134c0599ae51c47c1d2
 ADD --chmod=0444 --checksum=sha256:d46fc412f04d873700a557bc9686d42c0d6c7979e1825cefebf4279ca9d678f8 https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-6.2.0.tgz /wrap-ansi-6.2.0.tgz
 ADD --chmod=0444 --checksum=sha256:0795b3510bd2e938f6a415396de3d4f58fd76ef1f8249a07196444eaf85ca42f https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz /wrap-ansi-7.0.0.tgz
 ADD --chmod=0444 --checksum=sha256:aff3730d91b7b1e143822956d14608f563163cf11b9d0ae602df1fe1e430fdfb https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz /wrappy-1.0.2.tgz
-ADD --chmod=0444 --checksum=sha256:df3454ef205791ce50b5b9241762dcf9bfe1aa9f7f01d3057229be7dac0c2dc3 https://registry.npmjs.org/ws/-/ws-8.21.3.tgz /ws-8.21.3.tgz
-ADD --chmod=0444 --checksum=sha256:ca9b3798b2e11ce8fac6713f50ef0501aa12b09b330623c1dc409dff94e7abc8 https://registry.npmjs.org/ws/-/ws-8.22.0.tgz /ws-8.22.0.tgz
+ADD --chmod=0444 --checksum=sha256:b8bd105a274ae9ca114f8c6ce4d9dbb0c764fe5118ba633c557e1703e297c587 https://registry.npmjs.org/ws/-/ws-8.23.0.tgz /ws-8.23.0.tgz
 ADD --chmod=0444 --checksum=sha256:d2cbb69eb9d502a5248d79232b18d7fcbf23c9d33b8045f9bc01250650d98dd4 https://registry.npmjs.org/wsl-utils/-/wsl-utils-0.1.0.tgz /wsl-utils-0.1.0.tgz
 ADD --chmod=0444 --checksum=sha256:bc4970449801429ba77228a26f03e05ba7e9a5e98111edb44d6a0fc7b6660ecf https://registry.npmjs.org/y18n/-/y18n-4.0.3.tgz /y18n-4.0.3.tgz
 ADD --chmod=0444 --checksum=sha256:d43743bad3a7cb3af5d3b6bf70fd32fe3923ea86e4148109c6dd0126deada769 https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz /y18n-5.0.8.tgz
@@ -716,6 +715,7 @@ COPY scripts/patch-openclaw-device-self-approval.mts /usr/local/lib/nemoclaw/pat
 COPY scripts/lib/patch-openclaw-secondary-main-session-delete.mts /usr/local/lib/nemoclaw/patch-openclaw-secondary-main-session-delete.mts
 COPY scripts/extract-semver.sh /usr/local/lib/nemoclaw/extract-semver
 COPY scripts/patch-openclaw-shared-state-permissions.mts /usr/local/lib/nemoclaw/patch-openclaw-shared-state-permissions.mts
+COPY scripts/lib/openclaw-backup/ /usr/local/lib/nemoclaw/openclaw-backup/
 COPY scripts/lib/patch-openclaw-webhook-completion.mts /usr/local/lib/nemoclaw/patch-openclaw-webhook-completion.mts
 COPY scripts/verify-wechat-runtime-lock.mts /usr/local/lib/nemoclaw/verify-wechat-runtime-lock.mts
 
@@ -944,7 +944,7 @@ RUN --mount=type=secret,id=nemoclaw-mcporter-audit-receipt,required=false \
     if [ -z "$EXPECTED_INTEGRITY" ]; then \
         echo "ERROR: OpenClaw ${OPENCLAW_VERSION} has no committed npm integrity pin" >&2; exit 1; \
     fi; \
-    OPENCLAW_LOCK_SHA256=16b8c902f7760658e54ccc697a6ec7dbe38768e3fcd78876e1b8a1fd018c6a21; \
+    OPENCLAW_LOCK_SHA256=4a70b6aa6b7be9aa37a16e891814a6a85d5e187885bb8b8a8fd4495a083b6ce6; \
     ACTUAL_OPENCLAW_LOCK_SHA256="$(sha256sum /usr/local/lib/nemoclaw/openclaw-runtime/package-lock.json | awk '{print $1}')"; \
     [ "$ACTUAL_OPENCLAW_LOCK_SHA256" = "$OPENCLAW_LOCK_SHA256" ] \
         || { echo "ERROR: OpenClaw lock SHA-256 mismatch (expected $OPENCLAW_LOCK_SHA256, found $ACTUAL_OPENCLAW_LOCK_SHA256)" >&2; exit 1; }; \
@@ -1380,16 +1380,9 @@ RUN node /usr/local/lib/nemoclaw/patch-openclaw-issue-4434-diagnostics.mts \
 RUN node /usr/local/lib/nemoclaw/patch-openclaw-mcp-npx.mts \
     /usr/local/lib/node_modules/openclaw/dist
 
-# Recover from a transient remote Streamable HTTP MCP startup failure. OpenClaw
-# 2026.9.1 turns one reset or request timeout into an empty tool set plus
-# catalog diagnostics, and keeps that degraded catalog for the whole session, so
-# the agent reports the integration as unavailable until a new session starts.
-# The patch retries a classified transient startup once with a fresh transport
-# and drops a diagnostics-carrying catalog at the next agent run. Authentication,
-# authorization, TLS, policy, and configuration failures are never retried.
-#
-# Removal criterion: drop when upstream OpenClaw provides bounded startup retry,
-# negative-catalog invalidation, and temporary-transport failure attribution.
+# Retry a transient MCP stream reset once with a fresh connection and invalidate the
+# failed catalog on the next agent run. Never retry authentication, TLS, or policy failures.
+# Remove when upstream retries startup, invalidates stale catalogs, and attributes transport failures.
 # hadolint ignore=DL3059
 RUN node /usr/local/lib/nemoclaw/patch-openclaw-mcp-reliability.mts \
     /usr/local/lib/node_modules/openclaw/dist
@@ -1432,6 +1425,10 @@ RUN node /usr/local/lib/nemoclaw/patch-openclaw-shared-state-permissions.mts \
 # hadolint ignore=DL3059
 RUN node /usr/local/lib/nemoclaw/patch-openclaw-webhook-completion.mts \
     /usr/local/lib/node_modules/openclaw/dist
+
+# Remove once upstream validates backup links.
+# hadolint ignore=DL3059
+RUN python3 -I /usr/local/lib/nemoclaw/openclaw-backup/patch.py /usr/local/lib/node_modules/openclaw/dist
 
 # Keep future official plugin installs on the reviewed security versions.
 # hadolint ignore=DL3059
